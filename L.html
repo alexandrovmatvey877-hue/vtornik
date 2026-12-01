@@ -3,22 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f5f5ef">
-  <title>DENT — стоматология</title>
-  <meta name="description" content="DENT — современная стоматология. Забота о здоровье зубов и комфортный подход к лечению.">
+  <meta name="theme-color" content="#e9ddce">
+  <title>LATTE — кофе и настроение</title>
+  <meta name="description" content="LATTE — кофейня с авторскими напитками, свежей выпечкой и уютной атмосферой.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #f5f5ef;
-      --paper: #fffefa;
-      --ink: #202b27;
-      --muted: #78827b;
-      --green: #758b79;
-      --line: #dfe4da;
-      --dark: #263a32;
+      --cream: #e9ddce;
+      --paper: #f7f1e8;
+      --coffee: #34251e;
+      --brown: #80604b;
+      --muted: #8d7b6c;
+      --line: #d7c7b5;
+      --accent: #a76d49;
     }
 
     * {
@@ -32,10 +33,9 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--paper);
+      color: var(--coffee);
       font-family: 'DM Sans', sans-serif;
-      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -44,22 +44,28 @@
     }
 
     .container {
-      width: min(1160px, calc(100% - 48px));
+      width: min(1180px, calc(100% - 48px));
       margin: auto;
     }
 
+    .demo {
+      background: var(--coffee);
+      color: #eadbca;
+      padding: 10px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
     header {
-      height: 82px;
-      display: flex;
-      align-items: center;
       border-bottom: 1px solid var(--line);
     }
 
     .nav {
+      height: 85px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: 100%;
     }
 
     .brand {
@@ -69,393 +75,395 @@
     }
 
     .studio {
+      color: var(--accent);
       font-size: 11px;
-      letter-spacing: 2px;
-      color: var(--green);
       font-weight: 700;
+      letter-spacing: 2px;
       border-right: 1px solid var(--line);
       padding-right: 13px;
     }
 
     .logo {
-      font-size: 23px;
-      font-weight: 700;
-      letter-spacing: 4px;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      letter-spacing: 3px;
     }
 
     .nav-links {
       display: flex;
-      gap: 34px;
-      font-size: 13px;
-      color: #59645d;
+      gap: 32px;
+      font-size: 12px;
+      color: var(--brown);
     }
 
     .nav-links a:hover {
-      color: var(--green);
+      color: var(--accent);
     }
 
-    .nav-button {
-      border: 1px solid var(--ink);
-      padding: 13px 20px;
-      font-size: 12px;
+    .nav-cta {
+      border: 1px solid var(--coffee);
+      padding: 13px 19px;
+      font-size: 11px;
       transition: .25s;
     }
 
-    .nav-button:hover {
-      background: var(--dark);
+    .nav-cta:hover {
+      background: var(--coffee);
       color: white;
     }
 
     .hero {
+      min-height: 660px;
       display: grid;
-      grid-template-columns: 1.03fr .97fr;
-      gap: 60px;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
-      padding: 76px 0 90px;
+      gap: 65px;
+      padding: 75px 0;
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 2px;
+    .hero-kicker {
+      color: var(--accent);
       text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 3px;
+      font-weight: 700;
       margin-bottom: 27px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--green);
     }
 
     h1 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(43px, 5.2vw, 69px);
-      line-height: 1.09;
+      font-size: clamp(55px, 7vw, 88px);
+      line-height: .99;
       font-weight: 500;
-      letter-spacing: -1.5px;
-      max-width: 580px;
+      letter-spacing: -2px;
     }
 
     h1 em {
-      color: var(--green);
+      color: var(--accent);
       font-weight: 500;
     }
 
-    .hero-text {
-      max-width: 410px;
+    .hero-description {
       color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-      margin-top: 25px;
+      font-size: 14px;
+      line-height: 1.9;
+      max-width: 390px;
+      margin-top: 28px;
     }
 
-    .hero-actions {
+    .hero-bottom {
       display: flex;
       align-items: center;
-      gap: 24px;
-      margin-top: 35px;
+      gap: 25px;
+      margin-top: 37px;
       flex-wrap: wrap;
     }
 
-    .primary {
+    .button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--dark);
+      background: var(--coffee);
       color: white;
       padding: 17px 25px;
-      font-size: 12px;
+      font-size: 11px;
       transition: .25s;
     }
 
-    .primary:hover {
-      background: #425c4e;
+    .button:hover {
+      background: var(--accent);
       transform: translateY(-2px);
     }
 
-    .secondary {
-      font-size: 12px;
-      border-bottom: 1px solid var(--green);
+    .text-link {
+      font-size: 11px;
+      border-bottom: 1px solid var(--accent);
       padding-bottom: 5px;
     }
 
-    .hero-image {
+    .hero-visual {
       position: relative;
-      height: 520px;
-      background: #dce4da;
-      overflow: hidden;
+      height: 540px;
     }
 
-    .hero-image img {
+    .hero-visual img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .image-label {
+    .hero-stamp {
       position: absolute;
-      bottom: 20px;
-      left: 20px;
-      background: rgba(255,254,250,.92);
-      padding: 15px 19px;
-      font-size: 11px;
-      letter-spacing: .5px;
-    }
-
-    .image-label strong {
-      display: block;
-      font-size: 13px;
-      margin-bottom: 4px;
-    }
-
-    .numbers {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 27px 0;
-    }
-
-    .number {
-      padding-left: 35px;
-      border-left: 1px solid var(--line);
-    }
-
-    .number:first-child {
-      border: 0;
-      padding-left: 0;
-    }
-
-    .number strong {
-      display: block;
+      bottom: -25px;
+      left: -35px;
+      width: 130px;
+      height: 130px;
+      background: var(--accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       font-family: 'Playfair Display', serif;
-      font-size: 29px;
-      font-weight: 500;
+      font-size: 18px;
+      line-height: 1.2;
+      transform: rotate(-12deg);
     }
 
-    .number span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      margin-top: 5px;
+    .marquee {
+      overflow: hidden;
+      background: var(--coffee);
+      color: var(--paper);
+      padding: 19px 0;
+      white-space: nowrap;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .marquee span {
+      padding: 0 30px;
+      color: #c99d7d;
     }
 
     section {
       padding: 100px 0;
     }
 
-    .section-heading {
+    .section-top {
       display: flex;
       justify-content: space-between;
       align-items: end;
       gap: 30px;
-      margin-bottom: 42px;
+      margin-bottom: 45px;
     }
 
-    .section-heading h2 {
+    .section-kicker {
+      color: var(--accent);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    h2 {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(34px, 4vw, 48px);
+      font-size: clamp(38px, 5vw, 57px);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .section-heading p {
-      max-width: 330px;
+    .section-description {
       color: var(--muted);
-      font-size: 13px;
+      max-width: 330px;
+      font-size: 12px;
       line-height: 1.8;
     }
 
-    .services {
+    .menu-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
+      gap: 18px;
     }
 
-    .service {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 30px;
-      min-height: 225px;
-      transition: .25s;
+    .menu-card {
+      background: #eee3d6;
+      overflow: hidden;
+      transition: .3s;
     }
 
-    .service:hover {
+    .menu-card:hover {
       transform: translateY(-5px);
-      border-color: #aab9a8;
     }
 
-    .service-index {
-      color: var(--green);
-      font-size: 11px;
-      letter-spacing: 1px;
+    .menu-photo {
+      height: 245px;
+      overflow: hidden;
     }
 
-    .service h3 {
+    .menu-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .menu-info {
+      padding: 23px;
+    }
+
+    .menu-info h3 {
       font-family: 'Playfair Display', serif;
       font-size: 25px;
       font-weight: 500;
-      margin-top: 34px;
     }
 
-    .service p {
+    .menu-info p {
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.7;
-      margin-top: 11px;
+      margin-top: 8px;
     }
 
-    .about {
-      background: var(--dark);
-      color: white;
+    .menu-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .about-grid {
+    .menu-price span:last-child {
+      color: var(--accent);
+    }
+
+    .story {
+      background: #ded0bf;
+    }
+
+    .story-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 80px;
       align-items: center;
     }
 
-    .about-image {
-      height: 430px;
-      overflow: hidden;
+    .story-photo {
+      height: 470px;
     }
 
-    .about-image img {
+    .story-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .about .eyebrow {
-      color: #b6c8b7;
-    }
-
-    .about .eyebrow::before {
-      background: #b6c8b7;
-    }
-
-    .about h2 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-      font-size: clamp(36px, 4vw, 50px);
-      line-height: 1.15;
-    }
-
-    .about-copy {
-      color: #c3cec6;
+    .story-copy {
+      color: var(--brown);
       font-size: 14px;
       line-height: 1.9;
       margin-top: 24px;
     }
 
-    .about-points {
-      display: grid;
-      gap: 15px;
-      margin-top: 30px;
-    }
-
-    .about-point {
-      display: flex;
-      gap: 13px;
-      font-size: 13px;
-      color: #e0e8e1;
-    }
-
-    .about-point::before {
-      content: "—";
-      color: #b6c8b7;
-    }
-
-    .appointment {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 80px;
-      align-items: start;
-    }
-
-    .appointment h2 {
+    .story-signature {
       font-family: 'Playfair Display', serif;
-      font-size: 47px;
+      font-style: italic;
+      color: var(--accent);
+      font-size: 25px;
+      margin-top: 28px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+      margin-top: 65px;
+    }
+
+    .feature {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+
+    .feature strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
       font-weight: 500;
-      line-height: 1.15;
     }
 
-    .appointment-info {
+    .feature p {
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.8;
-      margin-top: 20px;
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 9px;
     }
 
-    .contact-card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      padding: 35px;
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
     }
 
-    .contact-row {
-      padding: 18px 0;
+    .visit-image {
+      height: 430px;
+    }
+
+    .visit-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visit-details {
+      margin-top: 30px;
+      border-top: 1px solid var(--line);
+    }
+
+    .detail {
+      padding: 17px 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .contact-row:first-child {
-      padding-top: 0;
-    }
-
-    .contact-row:last-child {
-      border: 0;
-      padding-bottom: 0;
-    }
-
-    .contact-row span {
+    .detail span {
       display: block;
       color: var(--muted);
-      font-size: 11px;
-      margin-bottom: 8px;
+      font-size: 10px;
+      margin-bottom: 7px;
     }
 
-    .contact-row strong {
-      font-size: 15px;
+    .detail strong {
+      font-size: 13px;
       font-weight: 500;
     }
 
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
+    .visit .button {
+      margin-top: 25px;
     }
 
-    .footer-inner {
+    footer {
+      background: var(--coffee);
+      color: #e8d9c9;
+      padding: 45px 0 25px;
+    }
+
+    .footer-top {
       display: flex;
       justify-content: space-between;
-      gap: 20px;
       align-items: center;
-      color: var(--muted);
-      font-size: 11px;
+      gap: 25px;
+      padding-bottom: 35px;
+      border-bottom: 1px solid #5c493c;
     }
 
     .footer-logo {
-      color: var(--ink);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 3px;
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      letter-spacing: 4px;
     }
 
-    .demo-note {
-      background: #e9eee6;
-      color: #56665a;
-      padding: 11px 15px;
+    .footer-caption {
+      color: #bca995;
+      font-size: 11px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 23px;
+      color: #bca995;
       font-size: 10px;
-      text-align: center;
-      letter-spacing: .3px;
     }
 
     @media (max-width: 800px) {
@@ -465,92 +473,88 @@
 
       .hero {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding: 55px 0 65px;
+        gap: 45px;
       }
 
-      .hero-image {
-        height: 400px;
+      .hero-visual {
+        height: 440px;
       }
 
-      .services {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .about-grid,
-      .appointment {
+      .story-grid,
+      .visit {
         grid-template-columns: 1fr;
         gap: 40px;
       }
 
-      .about-image {
-        height: 350px;
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
       }
 
-      section {
-        padding: 70px 0;
+      .story-photo {
+        height: 390px;
       }
     }
 
     @media (max-width: 520px) {
       .container {
-        width: min(100% - 34px, 1160px);
+        width: calc(100% - 34px);
       }
 
-      header {
-        height: 70px;
+      .nav {
+        height: 72px;
       }
 
-      .nav-button {
-        padding: 11px 13px;
+      .nav-cta {
+        padding: 11px 12px;
         font-size: 10px;
       }
 
-      .logo {
-        font-size: 20px;
+      .hero {
+        padding: 55px 0 70px;
       }
 
-      .hero-image {
-        height: 330px;
+      .hero-visual {
+        height: 340px;
       }
 
-      .numbers {
-        gap: 12px;
+      .hero-stamp {
+        width: 100px;
+        height: 100px;
+        font-size: 15px;
+        left: -12px;
       }
 
-      .number {
-        padding-left: 12px;
+      section {
+        padding: 70px 0;
       }
 
-      .number strong {
-        font-size: 23px;
-      }
-
-      .number span {
-        font-size: 9px;
-      }
-
-      .services {
-        grid-template-columns: 1fr;
-      }
-
-      .section-heading {
+      .section-top {
         display: block;
       }
 
-      .section-heading p {
-        margin-top: 15px;
+      .section-description {
+        margin-top: 17px;
       }
 
-      .contact-card {
-        padding: 23px;
+      .menu-grid {
+        grid-template-columns: 1fr;
       }
 
-      .appointment h2 {
-        font-size: 39px;
+      .menu-photo {
+        height: 260px;
       }
 
-      .footer-inner {
+      .features {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .visit-image {
+        height: 310px;
+      }
+
+      .footer-top,
+      .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
       }
@@ -559,199 +563,217 @@
 </head>
 
 <body>
-  <div class="demo-note">
-    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Контакты и информация требуют замены перед публикацией
+  <div class="demo">
+    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Меню, цены и контакты необходимо согласовать с заведением
   </div>
 
   <header>
     <div class="container nav">
-      <a href="#top" class="brand">
+      <a href="#home" class="brand">
         <span class="studio">W/</span>
-        <span class="logo">DENT</span>
+        <span class="logo">LATTE.</span>
       </a>
 
       <nav class="nav-links">
-        <a href="#services">Услуги</a>
-        <a href="#about">О клинике</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#menu">Меню</a>
+        <a href="#story">О нас</a>
+        <a href="#visit">Как найти</a>
       </nav>
 
-      <a href="#contacts" class="nav-button">Связаться с нами ↗</a>
+      <a href="#visit" class="nav-cta">Найти нас ↗</a>
     </div>
   </header>
 
-  <main id="top">
-    <div class="container">
-      <div class="hero">
+  <main>
+    <div class="container" id="home">
+      <section class="hero">
         <div>
-          <div class="eyebrow">Современная стоматология</div>
+          <div class="hero-kicker">Coffee · Bakery · Moments</div>
 
           <h1>
-            Здоровая улыбка —<br>
-            это <em>уверенность.</em>
+            Маленькая<br>
+            пауза.<br>
+            <em>Большое</em><br>
+            удовольствие.
           </h1>
 
-          <p class="hero-text">
-            Заботимся о здоровье зубов с вниманием к деталям.
-            Спокойная атмосфера, понятный план лечения и индивидуальный подход.
+          <p class="hero-description">
+            Место, где аромат свежего кофе встречается с неспешными
+            разговорами, тёплой выпечкой и хорошим настроением.
           </p>
 
-          <div class="hero-actions">
-            <a href="#contacts" class="primary">Записаться на приём ↗</a>
-            <a href="#services" class="secondary">Наши услуги</a>
+          <div class="hero-bottom">
+            <a href="#menu" class="button">Открыть меню ↗</a>
+            <a href="#story" class="text-link">История LATTE</a>
           </div>
         </div>
 
-        <div class="hero-image">
+        <div class="hero-visual">
           <img
-            src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=85"
-            alt="Современный стоматологический кабинет"
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=85"
+            alt="Свежесваренный кофе"
           >
-          <div class="image-label">
-            <strong>Пространство заботы</strong>
-            Современный подход к стоматологии
-          </div>
+          <div class="hero-stamp">made with<br>love & coffee</div>
         </div>
-      </div>
-
-      <div class="numbers">
-        <div class="number">
-          <strong>01</strong>
-          <span>Индивидуальный подход</span>
-        </div>
-        <div class="number">
-          <strong>02</strong>
-          <span>Понятный план лечения</span>
-        </div>
-        <div class="number">
-          <strong>03</strong>
-          <span>Внимание к комфорту</span>
-        </div>
-      </div>
+      </section>
     </div>
 
-    <section id="services">
+    <div class="marquee">
+      FRESH COFFEE <span>✳</span> SLOW MORNINGS <span>✳</span>
+      GOOD MOOD <span>✳</span> FRESH COFFEE <span>✳</span>
+      SLOW MORNINGS <span>✳</span>
+    </div>
+
+    <section id="menu">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-top">
           <div>
-            <div class="eyebrow">Направления</div>
-            <h2>Забота на каждом этапе</h2>
+            <div class="section-kicker">THE MENU</div>
+            <h2>Вкусные поводы<br>заглянуть.</h2>
           </div>
-          <p>
-            Основные направления стоматологической помощи.
-            Подробности и показания уточняются на консультации.
+          <p class="section-description">
+            От классического эспрессо до нежных десертов —
+            выбери то, что подходит именно сегодня.
           </p>
         </div>
 
-        <div class="services">
-          <article class="service">
-            <span class="service-index">01 / ПРОФИЛАКТИКА</span>
-            <h3>Гигиена</h3>
-            <p>Профессиональная гигиена полости рта и рекомендации по ежедневному уходу.</p>
+        <div class="menu-grid">
+          <article class="menu-card">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85" alt="Капучино">
+            </div>
+            <div class="menu-info">
+              <h3>Капучино</h3>
+              <p>Эспрессо, молоко и нежная молочная пена.</p>
+              <div class="menu-price">
+                <span>Классика</span>
+                <span>от 190 ₽*</span>
+              </div>
+            </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">02 / ЛЕЧЕНИЕ</span>
-            <h3>Терапия</h3>
-            <p>Диагностика и лечение кариеса и других заболеваний зубов.</p>
+          <article class="menu-card">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=800&q=85" alt="Латте">
+            </div>
+            <div class="menu-info">
+              <h3>Латте</h3>
+              <p>Мягкий кофейный вкус с большим количеством молока.</p>
+              <div class="menu-price">
+                <span>Любимый выбор</span>
+                <span>от 210 ₽*</span>
+              </div>
+            </div>
           </article>
 
-          <article class="service">
-            <span class="service-index">03 / ЭСТЕТИКА</span>
-            <h3>Эстетика</h3>
-            <p>Консультации по эстетическим решениям с учётом состояния зубов.</p>
-          </article>
-
-          <article class="service">
-            <span class="service-index">04 / ВОССТАНОВЛЕНИЕ</span>
-            <h3>Ортопедия</h3>
-            <p>Подбор вариантов восстановления зубов по индивидуальным показаниям.</p>
-          </article>
-
-          <article class="service">
-            <span class="service-index">05 / ДИАГНОСТИКА</span>
-            <h3>Осмотр</h3>
-            <p>Первичная консультация и составление плана дальнейших действий.</p>
-          </article>
-
-          <article class="service">
-            <span class="service-index">06 / ЗАБОТА</span>
-            <h3>Детский приём</h3>
-            <p>Бережный подход к маленьким пациентам с учётом их возраста.</p>
+          <article class="menu-card">
+            <div class="menu-photo">
+              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=85" alt="Свежая выпечка">
+            </div>
+            <div class="menu-info">
+              <h3>Выпечка</h3>
+              <p>Ароматная выпечка к утреннему или дневному кофе.</p>
+              <div class="menu-price">
+                <span>Каждый день</span>
+                <span>от 150 ₽*</span>
+              </div>
+            </div>
           </article>
         </div>
+
+        <p style="font-size:10px;color:#8d7b6c;margin-top:18px;">
+          *Демонстрационные цены. Не являются действующим предложением кофейни.
+        </p>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <div class="container about-grid">
-        <div class="about-image">
+    <section class="story" id="story">
+      <div class="container story-grid">
+        <div class="story-photo">
           <img
-            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85"
-            alt="Интерьер стоматологической клиники"
+            src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1100&q=85"
+            alt="Уютная кофейня"
           >
         </div>
 
         <div>
-          <div class="eyebrow">Философия DENT</div>
-          <h2>Медицина начинается с доверия.</h2>
+          <div class="section-kicker">OUR STORY</div>
+          <h2>Не просто кофе.<br>А настроение.</h2>
 
-          <p class="about-copy">
-            Мы считаем, что качественная стоматология — это не только
-            оборудование и технологии, но и внимательное отношение
-            к каждому человеку.
+          <p class="story-copy">
+            LATTE — концепция кофейни для тех, кто ценит простые
+            удовольствия. Здесь можно начать день, встретиться с друзьями,
+            поработать или просто ненадолго замедлиться.
+            Хороший кофе — отличный повод сделать паузу.
           </p>
 
-          <div class="about-points">
-            <div class="about-point">Объясняем каждый этап лечения</div>
-            <div class="about-point">Учитываем индивидуальные особенности</div>
-            <div class="about-point">Обсуждаем варианты до начала процедур</div>
-          </div>
+          <div class="story-signature">See you over coffee.</div>
+        </div>
+      </div>
+
+      <div class="container features">
+        <div class="feature">
+          <strong>01 / Кофе</strong>
+          <p>Напитки на основе кофейных зёрен и классических рецептов.</p>
+        </div>
+        <div class="feature">
+          <strong>02 / Атмосфера</strong>
+          <p>Пространство для встреч, разговоров и спокойного отдыха.</p>
+        </div>
+        <div class="feature">
+          <strong>03 / Вкус</strong>
+          <p>Напитки и десерты, которые приятно сочетать друг с другом.</p>
         </div>
       </div>
     </section>
 
-    <section id="contacts">
-      <div class="container appointment">
+    <section id="visit">
+      <div class="container visit">
         <div>
-          <div class="eyebrow">Контакты</div>
-          <h2>Начните с консультации.</h2>
-          <p class="appointment-info">
-            Свяжитесь с клиникой, чтобы уточнить свободное время,
-            стоимость услуг и подготовиться к первому посещению.
-          </p>
+          <div class="section-kicker">COME BY</div>
+          <h2>Кофе уже ждёт.</h2>
+
+          <div class="visit-details">
+            <div class="detail">
+              <span>АДРЕС</span>
+              <strong>Ваш город, улица и номер дома</strong>
+            </div>
+
+            <div class="detail">
+              <span>ВРЕМЯ РАБОТЫ</span>
+              <strong>Ежедневно · 08:00–21:00</strong>
+            </div>
+
+            <div class="detail">
+              <span>ТЕЛЕФОН</span>
+              <strong>+7 (000) 000-00-00</strong>
+            </div>
+          </div>
+
+          <a href="tel:+70000000000" class="button">Связаться с нами ↗</a>
         </div>
 
-        <div class="contact-card">
-          <div class="contact-row">
-            <span>ТЕЛЕФОН</span>
-            <strong>+7 (000) 000-00-00</strong>
-          </div>
-
-          <div class="contact-row">
-            <span>АДРЕС</span>
-            <strong>Ваш город, улица и номер дома</strong>
-          </div>
-
-          <div class="contact-row">
-            <span>ГРАФИК РАБОТЫ</span>
-            <strong>Пн–Сб · 09:00–20:00</strong>
-          </div>
-
-          <div class="contact-row">
-            <span>ЗАПИСЬ</span>
-            <a class="primary" href="tel:+70000000000">Позвонить в клинику ↗</a>
-          </div>
+        <div class="visit-image">
+          <img
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=85"
+            alt="Интерьер кофейни"
+          >
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span class="footer-logo">DENT</span>
-      <span>© 2026 DENT. Демонстрационный макет.</span>
-      <span>Design & Development — W/</span>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">LATTE.</div>
+        <div class="footer-caption">A little coffee. A lot of happiness.</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 LATTE. Демонстрационный макет.</span>
+        <span>Design & Development — W/</span>
+      </div>
     </div>
   </footer>
 </body>
