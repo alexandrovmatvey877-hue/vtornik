@@ -1,1 +1,814 @@
-.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17191b">
+  <title>CAR — автомобильный сервис</title>
+  <meta name="description" content="CAR — техническое обслуживание и ремонт автомобилей.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #17191b;
+      --panel: #202326;
+      --panel2: #292d30;
+      --white: #f3f2ee;
+      --muted: #9da2a3;
+      --line: #383d40;
+      --orange: #e87939;
+      --orange2: #ff9555;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1190px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .demo {
+      background: var(--orange);
+      color: #17191b;
+      text-align: center;
+      padding: 9px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 83px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .studio {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--orange);
+      border-right: 1px solid var(--line);
+      padding-right: 13px;
+    }
+
+    .logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 31px;
+      font-size: 12px;
+      color: #b6b9b9;
+    }
+
+    .nav-links a:hover {
+      color: var(--orange);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      padding: 13px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .nav-cta:hover {
+      background: var(--orange);
+      color: #17191b;
+    }
+
+    .hero {
+      min-height: 650px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 80px 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .43;
+    }
+
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, #17191b 4%, rgba(23,25,27,.94) 35%, rgba(23,25,27,.28) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--orange);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(75px, 11vw, 125px);
+      line-height: .83;
+      font-weight: 800;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+    }
+
+    h1 span {
+      display: block;
+      color: var(--orange);
+    }
+
+    .hero-description {
+      color: #c0c3c2;
+      max-width: 430px;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange);
+      color: #17191b;
+      padding: 17px 25px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button:hover {
+      background: var(--orange2);
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      color: white;
+      font-size: 11px;
+      border-bottom: 1px solid var(--orange);
+      padding-bottom: 6px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .stat {
+      padding: 27px 30px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:first-child {
+      padding-left: 0;
+    }
+
+    .stat:last-child {
+      border: 0;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 35px;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 43px;
+    }
+
+    .section-label {
+      color: var(--orange);
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(43px, 6vw, 66px);
+      font-weight: 700;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 340px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .service {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 29px;
+      min-height: 225px;
+      transition: .25s;
+    }
+
+    .service:hover {
+      border-color: var(--orange);
+      background: var(--panel2);
+      transform: translateY(-4px);
+    }
+
+    .service-number {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .service h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-top: 35px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 9px;
+    }
+
+    .workshop {
+      background: #222629;
+    }
+
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .workshop-image {
+      height: 460px;
+      position: relative;
+    }
+
+    .workshop-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .image-tag {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: var(--orange);
+      color: #17191b;
+      padding: 13px 17px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .workshop-copy {
+      color: #aeb3b3;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 23px;
+    }
+
+    .workshop-points {
+      display: grid;
+      gap: 17px;
+      margin-top: 30px;
+    }
+
+    .workshop-point {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: #e0e1df;
+    }
+
+    .workshop-point::before {
+      content: "↗";
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .process-item {
+      border-top: 2px solid var(--orange);
+      padding-top: 20px;
+    }
+
+    .process-item span {
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .process-item h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 25px;
+      margin-top: 13px;
+      text-transform: uppercase;
+    }
+
+    .process-item p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 7px;
+    }
+
+    .contacts {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .contact-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 35px;
+    }
+
+    .contact-row {
+      padding: 19px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:first-child {
+      padding-top: 0;
+    }
+
+    .contact-row:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 8px;
+    }
+
+    .contact-row strong {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .contact-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 22px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .footer-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--white);
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        min-height: 570px;
+      }
+
+      .hero-bg::after {
+        background: linear-gradient(90deg, rgba(23,25,27,.97), rgba(23,25,27,.6));
+      }
+
+      .services {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .workshop-grid,
+      .contacts {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .workshop-image {
+        height: 380px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 34px);
+      }
+
+      .nav {
+        height: 72px;
+      }
+
+      .nav-cta {
+        padding: 11px 12px;
+        font-size: 9px;
+      }
+
+      .hero {
+        min-height: 550px;
+        padding: 65px 0;
+      }
+
+      h1 {
+        font-size: 78px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .stat,
+      .stat:first-child {
+        padding: 17px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-description {
+        margin-top: 17px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .process {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .workshop-image {
+        height: 300px;
+      }
+
+      .contact-card {
+        padding: 23px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo">
+    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Контакты и перечень услуг необходимо согласовать с автосервисом
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="studio">W/</span>
+        <span class="logo">CAR.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#workshop">О сервисе</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#contacts" class="nav-cta">Записаться ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85" alt="">
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="eyebrow">Automotive service</div>
+
+          <h1>
+            Техника.<br>
+            Точность.<br>
+            <span>Доверие.</span>
+          </h1>
+
+          <p class="hero-description">
+            Автомобильный сервис с вниманием к деталям.
+            Диагностика, обслуживание и ремонт — с понятным
+            объяснением каждого этапа работы.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contacts" class="button">Записаться на сервис ↗</a>
+            <a href="#services" class="text-link">Наши услуги</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <strong>01</strong>
+          <span>Первичная диагностика</span>
+        </div>
+        <div class="stat">
+          <strong>02</strong>
+          <span>Согласование работ</span>
+        </div>
+        <div class="stat">
+          <strong>03</strong>
+          <span>Контроль результата</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">WHAT WE DO</div>
+            <h2>Работаем с<br>каждой деталью.</h2>
+          </div>
+          <p class="section-description">
+            Основные направления обслуживания автомобилей.
+            Состав работ определяется после осмотра и диагностики.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <span class="service-number">01 / DIAGNOSTICS</span>
+            <h3>Диагностика</h3>
+            <p>Проверка основных систем автомобиля и поиск возможных неисправностей.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">02 / ENGINE</span>
+            <h3>Двигатель</h3>
+            <p>Осмотр и обслуживание двигателя, консультация по необходимым работам.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">03 / CHASSIS</span>
+            <h3>Подвеска</h3>
+            <p>Проверка элементов подвески и ходовой части автомобиля.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">04 / BRAKES</span>
+            <h3>Тормозная система</h3>
+            <p>Осмотр тормозных механизмов и оценка их технического состояния.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">05 / OIL</span>
+            <h3>Замена масла</h3>
+            <p>Плановое обслуживание с подбором расходных материалов по требованиям автомобиля.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-number">06 / SERVICE</span>
+            <h3>ТО</h3>
+            <p>Регламентное техническое обслуживание по рекомендациям производителя.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="workshop" id="workshop">
+      <div class="container workshop-grid">
+        <div class="workshop-image">
+          <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c7e4c4?auto=format&fit=crop&w=1200&q=85" alt="Автомобиль в сервисной зоне">
+          <div class="image-tag">CAR SERVICE / WORKSHOP</div>
+        </div>
+
+        <div>
+          <div class="section-label">ABOUT OUR WORK</div>
+          <h2>Понятный сервис. Без лишних слов.</h2>
+
+          <p class="workshop-copy">
+            Мы считаем, что обслуживание автомобиля должно быть
+            прозрачным. Поэтому важно не просто выполнить работу,
+            а объяснить владельцу, что происходит с машиной
+            и какие решения действительно необходимы.
+          </p>
+
+          <div class="workshop-points">
+            <div class="workshop-point">Осмотр автомобиля перед началом работ</div>
+            <div class="workshop-point">Согласование стоимости и объёма услуг</div>
+            <div class="workshop-point">Информация о выполненных работах</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container process">
+        <div class="process-item">
+          <span>STEP 01</span>
+          <h3>Приём автомобиля</h3>
+          <p>Уточняем задачу и фиксируем пожелания владельца.</p>
+        </div>
+
+        <div class="process-item">
+          <span>STEP 02</span>
+          <h3>Осмотр и согласование</h3>
+          <p>Обсуждаем обнаруженные проблемы и необходимые работы.</p>
+        </div>
+
+        <div class="process-item">
+          <span>STEP 03</span>
+          <h3>Выполнение работ</h3>
+          <p>Проводим согласованное обслуживание и сообщаем о результате.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contacts">
+        <div>
+          <div class="section-label">CONTACTS</div>
+          <h2>Ваш автомобиль — наша задача.</h2>
+
+          <p class="contact-note">
+            Позвоните, чтобы уточнить стоимость, наличие свободного времени
+            и возможность обслуживания вашего автомобиля.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <span>ТЕЛЕФОН</span>
+            <strong>+7 (000) 000-00-00</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>АДРЕС</span>
+            <strong>Ваш город, улица и номер дома</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>ГРАФИК</span>
+            <strong>Пн–Сб · 09:00–20:00</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>ЗАПИСЬ</span>
+            <a href="tel:+70000000000" class="button">Позвонить в сервис ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">CAR.</span>
+      <span>© 2026 CAR. Демонстрационный макет.</span>
+      <span>Design & Development — W/</span>
+    </div>
+  </footer>
+</body>
+</html>
