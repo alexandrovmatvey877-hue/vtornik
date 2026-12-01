@@ -1,1 +1,758 @@
-.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f5ef">
+  <title>DENT — стоматология</title>
+  <meta name="description" content="DENT — современная стоматология. Забота о здоровье зубов и комфортный подход к лечению.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f5f5ef;
+      --paper: #fffefa;
+      --ink: #202b27;
+      --muted: #78827b;
+      --green: #758b79;
+      --line: #dfe4da;
+      --dark: #263a32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .studio {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--green);
+      font-weight: 700;
+      border-right: 1px solid var(--line);
+      padding-right: 13px;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 4px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      font-size: 13px;
+      color: #59645d;
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+    }
+
+    .nav-button {
+      border: 1px solid var(--ink);
+      padding: 13px 20px;
+      font-size: 12px;
+      transition: .25s;
+    }
+
+    .nav-button:hover {
+      background: var(--dark);
+      color: white;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.03fr .97fr;
+      gap: 60px;
+      align-items: center;
+      padding: 76px 0 90px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 27px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--green);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(43px, 5.2vw, 69px);
+      line-height: 1.09;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      max-width: 580px;
+    }
+
+    h1 em {
+      color: var(--green);
+      font-weight: 500;
+    }
+
+    .hero-text {
+      max-width: 410px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 35px;
+      flex-wrap: wrap;
+    }
+
+    .primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark);
+      color: white;
+      padding: 17px 25px;
+      font-size: 12px;
+      transition: .25s;
+    }
+
+    .primary:hover {
+      background: #425c4e;
+      transform: translateY(-2px);
+    }
+
+    .secondary {
+      font-size: 12px;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 5px;
+    }
+
+    .hero-image {
+      position: relative;
+      height: 520px;
+      background: #dce4da;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(255,254,250,.92);
+      padding: 15px 19px;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    .image-label strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .numbers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 27px 0;
+    }
+
+    .number {
+      padding-left: 35px;
+      border-left: 1px solid var(--line);
+    }
+
+    .number:first-child {
+      border: 0;
+      padding-left: 0;
+    }
+
+    .number strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 29px;
+      font-weight: 500;
+    }
+
+    .number span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .section-heading p {
+      max-width: 330px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .service {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 30px;
+      min-height: 225px;
+      transition: .25s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #aab9a8;
+    }
+
+    .service-index {
+      color: var(--green);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .service h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin-top: 34px;
+    }
+
+    .service p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 11px;
+    }
+
+    .about {
+      background: var(--dark);
+      color: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      height: 430px;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about .eyebrow {
+      color: #b6c8b7;
+    }
+
+    .about .eyebrow::before {
+      background: #b6c8b7;
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      font-size: clamp(36px, 4vw, 50px);
+      line-height: 1.15;
+    }
+
+    .about-copy {
+      color: #c3cec6;
+      font-size: 14px;
+      line-height: 1.9;
+      margin-top: 24px;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .about-point {
+      display: flex;
+      gap: 13px;
+      font-size: 13px;
+      color: #e0e8e1;
+    }
+
+    .about-point::before {
+      content: "—";
+      color: #b6c8b7;
+    }
+
+    .appointment {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .appointment h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 47px;
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .appointment-info {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .contact-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 35px;
+    }
+
+    .contact-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-row:first-child {
+      padding-top: 0;
+    }
+
+    .contact-row:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-row span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .contact-row strong {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .footer-logo {
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .demo-note {
+      background: #e9eee6;
+      color: #56665a;
+      padding: 11px 15px;
+      font-size: 10px;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 55px 0 65px;
+      }
+
+      .hero-image {
+        height: 400px;
+      }
+
+      .services {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-grid,
+      .appointment {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-image {
+        height: 350px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 34px, 1160px);
+      }
+
+      header {
+        height: 70px;
+      }
+
+      .nav-button {
+        padding: 11px 13px;
+        font-size: 10px;
+      }
+
+      .logo {
+        font-size: 20px;
+      }
+
+      .hero-image {
+        height: 330px;
+      }
+
+      .numbers {
+        gap: 12px;
+      }
+
+      .number {
+        padding-left: 12px;
+      }
+
+      .number strong {
+        font-size: 23px;
+      }
+
+      .number span {
+        font-size: 9px;
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-heading p {
+        margin-top: 15px;
+      }
+
+      .contact-card {
+        padding: 23px;
+      }
+
+      .appointment h2 {
+        font-size: 39px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo-note">
+    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Контакты и информация требуют замены перед публикацией
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="studio">W/</span>
+        <span class="logo">DENT</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#about">О клинике</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#contacts" class="nav-button">Связаться с нами ↗</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="container">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Современная стоматология</div>
+
+          <h1>
+            Здоровая улыбка —<br>
+            это <em>уверенность.</em>
+          </h1>
+
+          <p class="hero-text">
+            Заботимся о здоровье зубов с вниманием к деталям.
+            Спокойная атмосфера, понятный план лечения и индивидуальный подход.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contacts" class="primary">Записаться на приём ↗</a>
+            <a href="#services" class="secondary">Наши услуги</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=85"
+            alt="Современный стоматологический кабинет"
+          >
+          <div class="image-label">
+            <strong>Пространство заботы</strong>
+            Современный подход к стоматологии
+          </div>
+        </div>
+      </div>
+
+      <div class="numbers">
+        <div class="number">
+          <strong>01</strong>
+          <span>Индивидуальный подход</span>
+        </div>
+        <div class="number">
+          <strong>02</strong>
+          <span>Понятный план лечения</span>
+        </div>
+        <div class="number">
+          <strong>03</strong>
+          <span>Внимание к комфорту</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">Направления</div>
+            <h2>Забота на каждом этапе</h2>
+          </div>
+          <p>
+            Основные направления стоматологической помощи.
+            Подробности и показания уточняются на консультации.
+          </p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <span class="service-index">01 / ПРОФИЛАКТИКА</span>
+            <h3>Гигиена</h3>
+            <p>Профессиональная гигиена полости рта и рекомендации по ежедневному уходу.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-index">02 / ЛЕЧЕНИЕ</span>
+            <h3>Терапия</h3>
+            <p>Диагностика и лечение кариеса и других заболеваний зубов.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-index">03 / ЭСТЕТИКА</span>
+            <h3>Эстетика</h3>
+            <p>Консультации по эстетическим решениям с учётом состояния зубов.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-index">04 / ВОССТАНОВЛЕНИЕ</span>
+            <h3>Ортопедия</h3>
+            <p>Подбор вариантов восстановления зубов по индивидуальным показаниям.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-index">05 / ДИАГНОСТИКА</span>
+            <h3>Осмотр</h3>
+            <p>Первичная консультация и составление плана дальнейших действий.</p>
+          </article>
+
+          <article class="service">
+            <span class="service-index">06 / ЗАБОТА</span>
+            <h3>Детский приём</h3>
+            <p>Бережный подход к маленьким пациентам с учётом их возраста.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container about-grid">
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85"
+            alt="Интерьер стоматологической клиники"
+          >
+        </div>
+
+        <div>
+          <div class="eyebrow">Философия DENT</div>
+          <h2>Медицина начинается с доверия.</h2>
+
+          <p class="about-copy">
+            Мы считаем, что качественная стоматология — это не только
+            оборудование и технологии, но и внимательное отношение
+            к каждому человеку.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">Объясняем каждый этап лечения</div>
+            <div class="about-point">Учитываем индивидуальные особенности</div>
+            <div class="about-point">Обсуждаем варианты до начала процедур</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container appointment">
+        <div>
+          <div class="eyebrow">Контакты</div>
+          <h2>Начните с консультации.</h2>
+          <p class="appointment-info">
+            Свяжитесь с клиникой, чтобы уточнить свободное время,
+            стоимость услуг и подготовиться к первому посещению.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <span>ТЕЛЕФОН</span>
+            <strong>+7 (000) 000-00-00</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>АДРЕС</span>
+            <strong>Ваш город, улица и номер дома</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>ГРАФИК РАБОТЫ</span>
+            <strong>Пн–Сб · 09:00–20:00</strong>
+          </div>
+
+          <div class="contact-row">
+            <span>ЗАПИСЬ</span>
+            <a class="primary" href="tel:+70000000000">Позвонить в клинику ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-logo">DENT</span>
+      <span>© 2026 DENT. Демонстрационный макет.</span>
+      <span>Design & Development — W/</span>
+    </div>
+  </footer>
+</body>
+</html>
