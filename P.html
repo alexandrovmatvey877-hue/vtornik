@@ -1,1 +1,840 @@
-.
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5eee3">
+  <title>PIZZA — горячо. вкусно. по-настоящему.</title>
+  <meta name="description" content="PIZZA — итальянская пицца, свежие ингредиенты и горячие блюда.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #f5eee3;
+      --paper: #fffaf2;
+      --red: #bd3829;
+      --dark: #29231e;
+      --muted: #81756a;
+      --green: #526b48;
+      --line: #e3d8c9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    .demo {
+      background: var(--red);
+      color: white;
+      text-align: center;
+      padding: 9px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .studio {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      border-right: 1px solid var(--line);
+      padding-right: 13px;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: white;
+      padding: 14px 20px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .nav-cta:hover {
+      background: #91291f;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 55px;
+      align-items: center;
+      padding: 80px 0 95px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    h1 {
+      font-size: clamp(58px, 7vw, 88px);
+      line-height: .96;
+      font-weight: 800;
+      letter-spacing: -4px;
+    }
+
+    h1 em {
+      display: block;
+      color: var(--red);
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -2px;
+    }
+
+    .hero-text {
+      max-width: 410px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 25px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 34px;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--red);
+      color: white;
+      padding: 17px 25px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .button:hover {
+      background: #91291f;
+      transform: translateY(-2px);
+    }
+
+    .text-link {
+      font-size: 11px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 5px;
+    }
+
+    .hero-photo {
+      position: relative;
+      height: 510px;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .round-stamp {
+      position: absolute;
+      right: -25px;
+      bottom: 25px;
+      width: 125px;
+      height: 125px;
+      background: var(--green);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      line-height: 1.15;
+      transform: rotate(9deg);
+    }
+
+    .ticker {
+      background: var(--red);
+      color: white;
+      padding: 17px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+    }
+
+    .ticker span {
+      color: #f2c99e;
+      padding: 0 17px;
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: clamp(38px, 5vw, 57px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+      font-weight: 800;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 340px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .pizza-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      transition: .25s;
+      overflow: hidden;
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(57, 38, 22, .08);
+    }
+
+    .pizza-image {
+      height: 235px;
+      overflow: hidden;
+    }
+
+    .pizza-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .4s;
+    }
+
+    .pizza-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .pizza-info {
+      padding: 22px;
+    }
+
+    .pizza-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    .pizza-info p {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+      margin-top: 9px;
+      min-height: 38px;
+    }
+
+    .pizza-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 17px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pizza-bottom strong {
+      color: var(--red);
+      font-size: 14px;
+    }
+
+    .pizza-bottom span {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .ingredients {
+      background: var(--dark);
+      color: white;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 75px;
+      align-items: center;
+    }
+
+    .ingredients-photo {
+      height: 450px;
+    }
+
+    .ingredients-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ingredients .section-label {
+      color: #e28d67;
+    }
+
+    .ingredients-copy {
+      color: #c3b9ae;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 22px;
+    }
+
+    .ingredients-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    .ingredient {
+      display: flex;
+      gap: 13px;
+      font-size: 12px;
+      color: #eee5db;
+    }
+
+    .ingredient::before {
+      content: "✳";
+      color: #e28d67;
+    }
+
+    .promo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .promo-photo {
+      height: 400px;
+    }
+
+    .promo-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .promo-copy {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 20px;
+    }
+
+    .promo .button {
+      margin-top: 27px;
+    }
+
+    .contacts {
+      background: #e9dfd1;
+    }
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .contact-list {
+      background: var(--paper);
+      padding: 34px;
+    }
+
+    .contact-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .contact-item:first-child {
+      padding-top: 0;
+    }
+
+    .contact-item:last-child {
+      border: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-item span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 7px;
+    }
+
+    .contact-item strong {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .contact-description {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: #e8dfd3;
+      padding: 38px 0 25px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #51483f;
+    }
+
+    .footer-logo {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .footer-tagline {
+      color: #b7a99a;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 22px;
+      color: #b7a99a;
+      font-size: 10px;
+    }
+
+    @media (max-width: 800px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .hero-photo {
+        height: 420px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .ingredients-grid,
+      .promo,
+      .contacts-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .ingredients-photo {
+        height: 370px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 34px);
+      }
+
+      .nav {
+        height: 72px;
+      }
+
+      .nav-cta {
+        padding: 12px 13px;
+        font-size: 10px;
+      }
+
+      .hero {
+        padding: 55px 0 70px;
+      }
+
+      h1 {
+        font-size: 65px;
+      }
+
+      .hero-photo {
+        height: 320px;
+      }
+
+      .round-stamp {
+        width: 95px;
+        height: 95px;
+        font-size: 14px;
+        right: -8px;
+      }
+
+      section {
+        padding: 70px 0;
+      }
+
+      .section-heading {
+        display: block;
+      }
+
+      .section-description {
+        margin-top: 15px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pizza-image {
+        height: 245px;
+      }
+
+      .ingredients-photo,
+      .promo-photo {
+        height: 300px;
+      }
+
+      .contact-list {
+        padding: 23px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="demo">
+    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Меню, цены и контакты необходимо согласовать с заведением
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="studio">W/</span>
+        <span class="logo">PIZZA.</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#menu">Меню</a>
+        <a href="#ingredients">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <a href="#contacts" class="nav-cta">Заказать ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" id="home">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Pizza · Friends · Happiness</div>
+
+          <h1>
+            Счастье<br>
+            бывает<br>
+            <em>горячим.</em>
+          </h1>
+
+          <p class="hero-text">
+            Ароматное тесто, любимые сочетания и много сыра.
+            Пицца, ради которой хочется собраться вместе.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#menu" class="button">Смотреть меню ↗</a>
+            <a href="#ingredients" class="text-link">Почему мы?</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img
+            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=85"
+            alt="Свежая горячая пицца"
+          >
+          <div class="round-stamp">Fresh<br>from the<br>oven</div>
+        </div>
+      </section>
+    </div>
+
+    <div class="ticker">
+      GOOD FOOD <span>✳</span> GOOD PEOPLE <span>✳</span>
+      GOOD MOOD <span>✳</span> GOOD FOOD
+    </div>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-label">OUR MENU</div>
+            <h2>Выбирай свою<br>любимую.</h2>
+          </div>
+
+          <p class="section-description">
+            Несколько популярных сочетаний для хорошего вечера.
+            Состав и доступность уточняются в заведении.
+          </p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="pizza-card">
+            <div class="pizza-image">
+              <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85" alt="Пицца Маргарита">
+            </div>
+            <div class="pizza-info">
+              <h3>Маргарита</h3>
+              <p>Томатный соус, моцарелла и базилик.</p>
+              <div class="pizza-bottom">
+                <span>Классика</span>
+                <strong>от 490 ₽*</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="pizza-card">
+            <div class="pizza-image">
+              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85" alt="Пицца Пепперони">
+            </div>
+            <div class="pizza-info">
+              <h3>Пепперони</h3>
+              <p>Пикантная колбаса, сыр и томатная основа.</p>
+              <div class="pizza-bottom">
+                <span>Бестселлер</span>
+                <strong>от 590 ₽*</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="pizza-card">
+            <div class="pizza-image">
+              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="Пицца с сыром">
+            </div>
+            <div class="pizza-info">
+              <h3>Четыре сыра</h3>
+              <p>Нежное сочетание нескольких видов сыра.</p>
+              <div class="pizza-bottom">
+                <span>Для ценителей</span>
+                <strong>от 650 ₽*</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p style="font-size:10px;color:#81756a;margin-top:18px;">
+          *Демонстрационные цены. Не являются действующим предложением пиццерии.
+        </p>
+      </div>
+    </section>
+
+    <section class="ingredients" id="ingredients">
+      <div class="container ingredients-grid">
+        <div class="ingredients-photo">
+          <img
+            src="https://images.unsplash.com/photo-1552539618-7eec9b4d1796?auto=format&fit=crop&w=1100&q=85"
+            alt="Приготовление пиццы"
+          >
+        </div>
+
+        <div>
+          <div class="section-label">OUR PHILOSOPHY</div>
+          <h2>Хороший вкус — в деталях.</h2>
+
+          <p class="ingredients-copy">
+            Вкусная пицца начинается с простых вещей:
+            продуманного рецепта, подходящих ингредиентов
+            и внимания к приготовлению.
+          </p>
+
+          <div class="ingredients-list">
+            <div class="ingredient">Сочетания классических ингредиентов</div>
+            <div class="ingredient">Свежая подача прямо из печи</div>
+            <div class="ingredient">Разнообразие вкусов на любой случай</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container promo">
+        <div>
+          <div class="section-label">YOUR EVENING PLAN</div>
+          <h2>Собирай компанию. Остальное — за нами.</h2>
+
+          <p class="promo-copy">
+            День рождения, встреча с друзьями или обычный вечер —
+            хорошая пицца всегда к месту. Узнайте о возможностях
+            заказа и условиях доставки у сотрудников заведения.
+          </p>
+
+          <a href="#contacts" class="button">Связаться с нами ↗</a>
+        </div>
+
+        <div class="promo-photo">
+          <img
+            src="https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?auto=format&fit=crop&w=1100&q=85"
+            alt="Пицца на столе для компании"
+          >
+        </div>
+      </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+      <div class="container contacts-grid">
+        <div>
+          <div class="section-label">FIND US</div>
+          <h2>Будем рады видеть.</h2>
+
+          <p class="contact-description">
+            Заглядывайте в гости или свяжитесь с нами,
+            чтобы уточнить меню, время работы и варианты заказа.
+          </p>
+        </div>
+
+        <div class="contact-list">
+          <div class="contact-item">
+            <span>АДРЕС</span>
+            <strong>Ваш город, улица и номер дома</strong>
+          </div>
+
+          <div class="contact-item">
+            <span>ТЕЛЕФОН</span>
+            <strong>+7 (000) 000-00-00</strong>
+          </div>
+
+          <div class="contact-item">
+            <span>ГРАФИК РАБОТЫ</span>
+            <strong>Ежедневно · 10:00–23:00</strong>
+          </div>
+
+          <div class="contact-item">
+            <span>ЗАКАЗ</span>
+            <a href="tel:+70000000000" class="button">Позвонить нам ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-logo">PIZZA.</div>
+        <div class="footer-tagline">Made for sharing.</div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PIZZA. Демонстрационный макет.</span>
+        <span>Design & Development — W/</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
