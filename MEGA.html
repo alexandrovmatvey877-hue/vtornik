@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRUST & FIRE — Ремесленная Пицца</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">CRUST <span>&</span> FIRE</div>
+    <nav class="nav">
+      <a href="#menu">Меню</a>
+      <a href="#constructor">Кастом-Пицца</a>
+      <a href="#about">Концепт</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+    <div class="cart-trigger" id="cartTrigger">
+      <span>КОРЗИНА</span>
+      <div class="cart-badge" id="cartCount">0</div>
+    </div>
+  </header>
+
+  <!-- Hero Section с партиклом углей -->
+  <section class="hero">
+    <canvas id="emberCanvas"></canvas>
+    <div class="hero-content">
+      <span class="tag">CRAFT PIZZA & FIRE WOOD</span>
+      <h1>Тесто 72ч ферментации. <br>Дрова из дуба. 480°C.</h1>
+      <p>Не доставка фастфуда. Мы создаём гастрономическую историю с хрустящим бортиком и итальянскими томатами San Marzano.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">Выбрать в меню</a>
+        <a href="#constructor" class="btn btn-secondary">Собрать свою</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Меню -->
+  <section class="section" id="menu">
+    <div class="section-title">
+      <h2>АВТОРСКОЕ МЕНЮ</h2>
+      <p>Каждая пицца собирается шефом вручную</p>
+    </div>
+    
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Все</button>
+      <button class="filter-btn" data-filter="spicy">Острые</button>
+      <button class="filter-btn" data-filter="cheese">Сырные</button>
+      <button class="filter-btn" data-filter="meat">Мясные</button>
+    </div>
+
+    <div class="grid" id="menuGrid">
+      <!-- Динамически через JS -->
+    </div>
+  </section>
+
+  <!-- Интерактивный Калькулятор / Конструктор Пиццы -->
+  <section class="section constructor-section" id="constructor">
+    <div class="section-title">
+      <h2>3D-КОНСТРУКТОР PIZZA LAB</h2>
+      <p>Создай свой идеальный рецепт — рассчёт стоимости на лету</p>
+    </div>
+
+    <div class="constructor-wrapper">
+      <div class="pizza-preview" id="pizzaPreview">
+        <div class="pizza-crust">
+          <div class="ingredient-layer" id="layerCheese"></div>
+          <div class="ingredient-layer" id="layerPepperoni"></div>
+          <div class="ingredient-layer" id="layerMushrooms"></div>
+          <div class="ingredient-layer" id="layerJalapeno"></div>
+        </div>
+      </div>
+
+      <div class="constructor-controls">
+        <h3>Основа и Борт</h3>
+        <div class="option-group">
+          <label><input type="radio" name="size" value="30" checked> 30 см (База)</label>
+          <label><input type="radio" name="size" value="35"> 35 см (+200₽)</label>
+          <label><input type="radio" name="size" value="40"> 40 см (+400₽)</label>
+        </div>
+
+        <h3>Топпинги (+90₽ каждый)</h3>
+        <div class="topping-checks">
+          <label class="custom-check">
+            <input type="checkbox" data-ingredient="cheese" data-price="90">
+            <span>Моцарелла fior di latte</span>
+          </label>
+          <label class="custom-check">
+            <input type="checkbox" data-ingredient="pepperoni" data-price="90">
+            <span>Пикантная Пепперони</span>
+          </label>
+          <label class="custom-check">
+            <input type="checkbox" data-ingredient="mushrooms" data-price="90">
+            <span>Белые грибы и трюфель</span>
+          </label>
+          <label class="custom-check">
+            <input type="checkbox" data-ingredient="jalapeno" data-price="90">
+            <span>Перец Халапеньо</span>
+          </label>
+        </div>
+
+        <div class="constructor-total">
+          <div>Итого: <span id="customPrice">690</span> ₽</div>
+          <button class="btn btn-primary" id="addCustomCart">В корзину</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Отзывы / Клиенты -->
+  <section class="section" id="reviews">
+    <div class="section-title">
+      <h2>ЧТО О НАС ГОВОРЯТ</h2>
+      <p>Реальные отзывы гостей</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>«Лучшие леопардовые бортики в городе. Никакого тяжелого чувства после еды — тесто просто невесомое!»</p>
+        <span class="author">— Виктор, RestoGuide</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>«Конструктор пиццы прямо на сайте — пушка. Заказываем офисом каждые пять дней, всегда на высоте.»</p>
+        <span class="author">— Алена В.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модалка Корзины -->
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <div class="cart-header">
+        <h2>ВАШ ЗАКАЗ</h2>
+        <span class="close-modal" id="closeCart">&times;</span>
+      </div>
+      <div class="cart-items" id="cartItems">
+        <!-- JS генерирует товары -->
+      </div>
+      <div class="cart-footer">
+        <div class="cart-total">Сумма: <span id="cartTotalPrice">0</span> ₽</div>
+        <form id="orderForm">
+          <input type="text" id="custName" placeholder="Ваше Имя" required />
+          <input type="tel" id="custPhone" placeholder="+7 (999) 000-00-00" required />
+          <input type="text" id="custAddress" placeholder="Адрес доставки" required />
+          <button type="submit" class="btn btn-primary btn-block">Оформить в Telegram</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
