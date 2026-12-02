@@ -14,6 +14,7 @@ PAGES = {
     "P": "P.html",
     "B": "B.html",
     "LOVE":"LOVE.html",
+    "DLOW":DLOW.html",
 }
 
 
