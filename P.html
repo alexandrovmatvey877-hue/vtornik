@@ -47,15 +47,6 @@
       margin: auto;
     }
 
-    .demo {
-      background: var(--red);
-      color: white;
-      text-align: center;
-      padding: 9px;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-
     header {
       border-bottom: 1px solid var(--line);
     }
@@ -465,6 +456,10 @@
       font-weight: 600;
     }
 
+    .contact-item a:hover {
+      color: var(--red);
+    }
+
     .contact-description {
       color: var(--muted);
       font-size: 12px;
@@ -611,10 +606,6 @@
 </head>
 
 <body>
-  <div class="demo">
-    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Меню, цены и контакты необходимо согласовать с заведением
-  </div>
-
   <header>
     <div class="container nav">
       <a href="#home" class="brand">
@@ -657,8 +648,8 @@
 
         <div class="hero-photo">
           <img
-            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1200&q=85"
-            alt="Свежая горячая пицца"
+            src="https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?auto=format&fit=crop&w=1200&q=85"
+            alt="Пицца в дровяной печи"
           >
           <div class="round-stamp">Fresh<br>from the<br>oven</div>
         </div>
@@ -687,50 +678,46 @@
         <div class="menu-grid">
           <article class="pizza-card">
             <div class="pizza-image">
-              <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85" alt="Пицца Маргарита">
+              <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=85" alt="Пицца Маргарита">
             </div>
             <div class="pizza-info">
               <h3>Маргарита</h3>
               <p>Томатный соус, моцарелла и базилик.</p>
               <div class="pizza-bottom">
                 <span>Классика</span>
-                <strong>от 490 ₽*</strong>
+                <strong>490 ₽</strong>
               </div>
             </div>
           </article>
 
           <article class="pizza-card">
             <div class="pizza-image">
-              <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=900&q=85" alt="Пицца Пепперони">
+              <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=900&q=85" alt="Пицца Пепперони">
             </div>
             <div class="pizza-info">
               <h3>Пепперони</h3>
               <p>Пикантная колбаса, сыр и томатная основа.</p>
               <div class="pizza-bottom">
                 <span>Бестселлер</span>
-                <strong>от 590 ₽*</strong>
+                <strong>590 ₽</strong>
               </div>
             </div>
           </article>
 
           <article class="pizza-card">
             <div class="pizza-image">
-              <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=85" alt="Пицца с сыром">
+              <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=900&q=85" alt="Пицца с сыром">
             </div>
             <div class="pizza-info">
               <h3>Четыре сыра</h3>
               <p>Нежное сочетание нескольких видов сыра.</p>
               <div class="pizza-bottom">
                 <span>Для ценителей</span>
-                <strong>от 650 ₽*</strong>
+                <strong>650 ₽</strong>
               </div>
             </div>
           </article>
         </div>
-
-        <p style="font-size:10px;color:#81756a;margin-top:18px;">
-          *Демонстрационные цены. Не являются действующим предложением пиццерии.
-        </p>
       </div>
     </section>
 
@@ -738,7 +725,7 @@
       <div class="container ingredients-grid">
         <div class="ingredients-photo">
           <img
-            src="https://images.unsplash.com/photo-1552539618-7eec9b4d1796?auto=format&fit=crop&w=1100&q=85"
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1100&q=85"
             alt="Приготовление пиццы"
           >
         </div>
@@ -779,7 +766,7 @@
 
         <div class="promo-photo">
           <img
-            src="https://images.unsplash.com/photo-1520201163981-8cc95007dd2a?auto=format&fit=crop&w=1100&q=85"
+            src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1100&q=85"
             alt="Пицца на столе для компании"
           >
         </div>
@@ -801,12 +788,17 @@
         <div class="contact-list">
           <div class="contact-item">
             <span>АДРЕС</span>
-            <strong>Ваш город, улица и номер дома</strong>
+            <strong>г. Москва, ул. Малая Бронная, 24</strong>
           </div>
 
           <div class="contact-item">
             <span>ТЕЛЕФОН</span>
-            <strong>+7 (000) 000-00-00</strong>
+            <strong><a href="tel:+74956481290">+7 (495) 648-12-90</a></strong>
+          </div>
+
+          <div class="contact-item">
+            <span>EMAIL</span>
+            <strong><a href="mailto:hello@pizza-place.ru">hello@pizza-place.ru</a></strong>
           </div>
 
           <div class="contact-item">
@@ -816,7 +808,7 @@
 
           <div class="contact-item">
             <span>ЗАКАЗ</span>
-            <a href="tel:+70000000000" class="button">Позвонить нам ↗</a>
+            <a href="tel:+74956481290" class="button">Позвонить нам ↗</a>
           </div>
         </div>
       </div>
@@ -831,8 +823,8 @@
       </div>
 
       <div class="footer-bottom">
-        <span>© 2026 PIZZA. Демонстрационный макет.</span>
-        <span>Design & Development — W/</span>
+        <span>© 2026 PIZZA. Все права защищены.</span>
+        <span>Design &amp; Development — W/</span>
       </div>
     </div>
   </footer>
