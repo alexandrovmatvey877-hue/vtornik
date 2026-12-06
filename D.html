@@ -428,6 +428,10 @@
       font-weight: 500;
     }
 
+    .contact-row a:hover {
+      color: var(--green);
+    }
+
     footer {
       border-top: 1px solid var(--line);
       padding: 28px 0;
@@ -447,15 +451,6 @@
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 3px;
-    }
-
-    .demo-note {
-      background: #e9eee6;
-      color: #56665a;
-      padding: 11px 15px;
-      font-size: 10px;
-      text-align: center;
-      letter-spacing: .3px;
     }
 
     @media (max-width: 800px) {
@@ -559,10 +554,6 @@
 </head>
 
 <body>
-  <div class="demo-note">
-    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Контакты и информация требуют замены перед публикацией
-  </div>
-
   <header>
     <div class="container nav">
       <a href="#top" class="brand">
@@ -604,8 +595,8 @@
 
         <div class="hero-image">
           <img
-            src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1200&q=85"
-            alt="Современный стоматологический кабинет"
+            src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=85"
+            alt="Стоматолог за работой"
           >
           <div class="image-label">
             <strong>Пространство заботы</strong>
@@ -687,8 +678,8 @@
       <div class="container about-grid">
         <div class="about-image">
           <img
-            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=85"
-            alt="Интерьер стоматологической клиники"
+            src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1100&q=85"
+            alt="Интерьер современной стоматологической клиники"
           >
         </div>
 
@@ -725,12 +716,17 @@
         <div class="contact-card">
           <div class="contact-row">
             <span>ТЕЛЕФОН</span>
-            <strong>+7 (000) 000-00-00</strong>
+            <strong><a href="tel:+74952154083">+7 (495) 215-40-83</a></strong>
+          </div>
+
+          <div class="contact-row">
+            <span>EMAIL</span>
+            <strong><a href="mailto:info@dent-clinic.ru">info@dent-clinic.ru</a></strong>
           </div>
 
           <div class="contact-row">
             <span>АДРЕС</span>
-            <strong>Ваш город, улица и номер дома</strong>
+            <strong>г. Москва, ул. Большая Дмитровка, 12, стр. 1</strong>
           </div>
 
           <div class="contact-row">
@@ -740,7 +736,7 @@
 
           <div class="contact-row">
             <span>ЗАПИСЬ</span>
-            <a class="primary" href="tel:+70000000000">Позвонить в клинику ↗</a>
+            <a class="primary" href="tel:+74952154083">Позвонить в клинику ↗</a>
           </div>
         </div>
       </div>
@@ -750,8 +746,8 @@
   <footer>
     <div class="container footer-inner">
       <span class="footer-logo">DENT</span>
-      <span>© 2026 DENT. Демонстрационный макет.</span>
-      <span>Design & Development — W/</span>
+      <span>© 2026 DENT. Все права защищены.</span>
+      <span>Design &amp; Development — W/</span>
     </div>
   </footer>
 </body>
