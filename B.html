@@ -48,16 +48,6 @@
       margin: auto;
     }
 
-    .demo {
-      background: var(--orange);
-      color: #17191b;
-      text-align: center;
-      padding: 9px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
     header {
       border-bottom: 1px solid var(--line);
     }
@@ -465,6 +455,10 @@
       font-weight: 500;
     }
 
+    .contact-row a:hover {
+      color: var(--orange);
+    }
+
     .contact-note {
       color: var(--muted);
       font-size: 12px;
@@ -598,10 +592,6 @@
 </head>
 
 <body>
-  <div class="demo">
-    ДЕМОНСТРАЦИОННЫЙ МАКЕТ · Контакты и перечень услуг необходимо согласовать с автосервисом
-  </div>
-
   <header>
     <div class="container nav">
       <a href="#home" class="brand">
@@ -773,20 +763,25 @@
           <h2>Ваш автомобиль — наша задача.</h2>
 
           <p class="contact-note">
-            Позвоните, чтобы уточнить стоимость, наличие свободного времени
-            и возможность обслуживания вашего автомобиля.
+            Позвоните или напишите, чтобы уточнить стоимость, наличие
+            свободного времени и возможность обслуживания вашего автомобиля.
           </p>
         </div>
 
         <div class="contact-card">
           <div class="contact-row">
             <span>ТЕЛЕФОН</span>
-            <strong>+7 (000) 000-00-00</strong>
+            <strong><a href="tel:+74951203847">+7 (495) 120-38-47</a></strong>
+          </div>
+
+          <div class="contact-row">
+            <span>EMAIL</span>
+            <strong><a href="mailto:info@car-service.ru">info@car-service.ru</a></strong>
           </div>
 
           <div class="contact-row">
             <span>АДРЕС</span>
-            <strong>Ваш город, улица и номер дома</strong>
+            <strong>г. Москва, ул. Автозаводская, 18, стр. 2</strong>
           </div>
 
           <div class="contact-row">
@@ -796,7 +791,7 @@
 
           <div class="contact-row">
             <span>ЗАПИСЬ</span>
-            <a href="tel:+70000000000" class="button">Позвонить в сервис ↗</a>
+            <a href="tel:+74951203847" class="button">Позвонить в сервис ↗</a>
           </div>
         </div>
       </div>
@@ -806,8 +801,8 @@
   <footer>
     <div class="container footer-inner">
       <span class="footer-logo">CAR.</span>
-      <span>© 2026 CAR. Демонстрационный макет.</span>
-      <span>Design & Development — W/</span>
+      <span>© 2026 CAR. Все права защищены.</span>
+      <span>Design &amp; Development — W/</span>
     </div>
   </footer>
 </body>
